@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* agi.diy inspired glassmorphism dark theme */
+:root {
+  --bg: #0a0a0f;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+  --text: #e4e4e7;
+  --text-dim: #71717a;
+  --accent: #5c7cfa;
+  --accent-glow: rgba(92, 124, 250, 0.15);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Glassmorphism card */
+@layer components {
+  .glass-card {
+    @apply rounded-xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:bg-white/[0.06] hover:border-white/[0.12];
+  }
+
+  .glass-input {
+    @apply rounded-lg border border-white/[0.1] bg-white/[0.05] px-4 py-2.5 text-sm text-white
+           placeholder-zinc-500 outline-none transition-colors
+           focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20;
+  }
+
+  .glass-button {
+    @apply rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200;
+  }
+
+  .glass-button-primary {
+    @apply glass-button bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700;
+  }
+
+  .glass-button-secondary {
+    @apply glass-button border border-white/[0.1] bg-white/[0.05] text-zinc-300
+           hover:bg-white/[0.08] hover:text-white;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Subtle gradient mesh background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(92, 124, 250, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(52, 211, 153, 0.04) 0%, transparent 50%);
+}
